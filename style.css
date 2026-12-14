@@ -198,7 +198,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:
 .nb-btn:hover{background:#FFC43D}
 .nb-btn .nb-lbl{font-size:12.5px;font-weight:700;opacity:.72}
 .nb-btn .nb-title{font-size:16.5px;font-weight:800}
-@media (max-width:620px){.next-block{padding:20px;flex-direction:column;align-items:stretch}.nb-btn{min-width:0;align-items:center;text-align:center}.lesson-nav .nav-btn{width:100%;text-align:center;display:block}}
+@media (max-width:620px){.next-block{padding:20px;flex-direction:column;align-items:stretch}.nb-left{flex:0 0 auto}.nb-btn{min-width:0;align-items:center;text-align:center}.lesson-nav .nav-btn{width:100%;text-align:center;display:block}}
 
 
 /* why section: small human figure beside the three points */
