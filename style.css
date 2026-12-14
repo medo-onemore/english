@@ -84,6 +84,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:
 .card .kicker{font-size:12.5px;color:var(--accent);font-weight:600}
 .card h3{margin:0;font-size:18px;line-height:1.5}
 .card .en-title{font-family:var(--font-en);font-size:12.5px;color:var(--muted);direction:ltr;text-align:start}
+.card .rule{margin:0;font-size:14.5px;line-height:1.75;color:var(--muted);text-align:start}
 .card .meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
 .card .open{color:var(--accent);font-weight:600}
 .done-pill{background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
@@ -186,6 +187,18 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:
 .lesson-nav{display:flex;justify-content:space-between;gap:14px;margin-top:34px;flex-wrap:wrap}
 .nav-btn{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-size:15px;color:var(--accent);font-weight:600}
 .nav-btn:hover{border-color:var(--accent-2)}
+.next-block{margin-top:36px;background:linear-gradient(135deg,#2A0A4F,#6D28D9);border-radius:24px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 18px 40px rgba(42,10,79,.18)}
+.nb-left{flex:1 1 220px;min-width:0}
+.nb-count{color:#EDE3FF;font-size:14px;font-weight:600}
+.nb-segs{display:flex;gap:6px;margin-top:12px}
+.nb-segs .seg{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.22)}
+.nb-segs .seg.on{background:rgba(245,176,25,.5)}
+.nb-segs .seg.cur{background:#F5B019}
+.nb-btn{background:#F5B019;color:#2A0A4F;border-radius:16px;padding:14px 22px;text-decoration:none;display:flex;flex-direction:column;gap:3px;min-width:215px;box-shadow:0 10px 24px rgba(0,0,0,.18);transition:.18s}
+.nb-btn:hover{background:#FFC43D}
+.nb-btn .nb-lbl{font-size:12.5px;font-weight:700;opacity:.72}
+.nb-btn .nb-title{font-size:16.5px;font-weight:800}
+@media (max-width:620px){.next-block{padding:20px;flex-direction:column;align-items:stretch}.nb-btn{min-width:0;align-items:center;text-align:center}.lesson-nav .nav-btn{width:100%;text-align:center;display:block}}
 
 
 /* why section: small human figure beside the three points */

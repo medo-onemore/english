@@ -31,6 +31,7 @@ function lessonCard(l){
       '<span class="audio-dot"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg> شرح صوتي</span><span class="mins">'+l.minutes+' د</span></div>'+
     '<div class="body"><span class="kicker">'+esc(l.branch)+'</span>'+
       '<h3>'+esc(l.title_ar)+'</h3><span class="en-title">'+esc(l.title_en)+'</span>'+
+      '<p class="rule">'+esc(l.rule)+'</p>'+
       '<div class="meta"><span>'+l.examples.length+' أمثلة · '+l.quiz.length+' أسئلة '+pill+'</span>'+
       '<span class="open-btn">افتح الدرس ←</span></div></div></a>';
 }
@@ -137,6 +138,17 @@ function lessonHTML(l){
       '</div><p class="fb"></p></div>';
   }).join('');
 
+  var idx=DATA.lessons.indexOf(l), num=idx+1, tot=DATA.lessons.length;
+  var segs=DATA.lessons.map(function(x,n){
+    return '<span class="seg'+(n<idx?' on':'')+(n===idx?' cur':'')+'"></span>';
+  }).join('');
+  var nextBlock='<div class="next-block"><div class="nb-left">'+
+      '<div class="nb-count">الدرس '+num+' من '+tot+'</div>'+
+      '<div class="nb-segs">'+segs+'</div></div>'+
+      (next?'<a class="nb-btn" href="'+page(next.id)+'"><span class="nb-lbl">الدرس اللي بعده</span><span class="nb-title">'+esc(next.title_ar)+'</span></a>'
+           :'<a class="nb-btn" href="index.html"><span class="nb-lbl">خلصت الدروس السبعة</span><span class="nb-title">ارجع للرئيسية</span></a>')+
+    '</div>'+
+    (prev?'<div class="lesson-nav"><a class="nav-btn" href="'+page(prev.id)+'">→ الدرس السابق: '+esc(prev.title_ar)+'</a></div>':'');
   return header()+
   '<section class="lesson"><div class="wrap">'+
     '<div class="crumbs"><a href="index.html">الرئيسية</a><span>·</span><span>'+esc(l.branch)+'</span></div>'+
@@ -154,8 +166,7 @@ function lessonHTML(l){
       '<p style="margin:0;color:var(--muted);font-size:14.5px">الغلط اللي بيتكرر، والصواب، والسبب.</p></div>'+mistakes+
     '<div class="quiz" id="quiz"><h2>تدريب سريع</h2><p class="hint">اختار الإجابة، وهتعرف السبب على طول. نتيجتك بتتحفظ في المتصفح.</p>'+quiz+
       '<div class="score" id="score"></div></div>'+
-    '<div class="lesson-nav">'+(prev?'<a class="nav-btn" href="'+page(prev.id)+'">→ '+esc(prev.title_ar)+'</a>':'<span></span>')+
-      (next?'<a class="nav-btn" href="'+page(next.id)+'">'+esc(next.title_ar)+' ←</a>':'<span></span>')+'</div>'+
+    nextBlock+
   '</div></section>'+footer();
 }
 
