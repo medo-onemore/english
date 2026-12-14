@@ -26,6 +26,31 @@ function afterTheme(){
   b.addEventListener('click',function(){ setTheme(themeNow()==='dark'?'light':'dark'); });
 }
 
+function reduceMotion(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
+function initReveal(){
+  if(reduceMotion()||!('IntersectionObserver' in window)) return;
+  var groups=[['.resume-card',0],['.section-head',0],['.feature',55],['.card',55],['.why',70],['.quote',70],
+              ['.lesson-head',0],['.audio-card',0],['.rule',0],['.block',0],['.example',0],['.mistake',0],
+              ['.quiz',0],['.next-block',0],['.cta-inner',0]];
+  groups.forEach(function(g){
+    var els=document.querySelectorAll(g[0]);
+    Array.prototype.forEach.call(els,function(el,i){
+      if(el.classList.contains('js-reveal')) return;
+      el.classList.add('js-reveal');
+      if(g[1]) el.style.animationDelay=(Math.min(i,6)*g[1])+'ms';
+      el.addEventListener('animationend',function(){
+        el.classList.remove('js-reveal','in'); el.style.animationDelay='';
+      },{once:true});
+    });
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{rootMargin:'0px 0px -6% 0px',threshold:0.06});
+  Array.prototype.forEach.call(document.querySelectorAll('.js-reveal:not(.in)'),function(el){io.observe(el);});
+}
+
 function header(){
   return '<header class="site-head"><div class="wrap">'+
     '<a class="brand" href="index.html"><span class="dot">EN</span><span>الإنجليزية<small>شرح جرامر بالصوت والأمثلة</small></span></a>'+
@@ -222,6 +247,7 @@ function afterHome(){
     var cat=b.getAttribute('data-cat');
     var list=cat==='*'?DATA.lessons:DATA.lessons.filter(function(l){return l.branch===cat;});
     grid.innerHTML=list.map(lessonCard).join('');
+    initReveal();
   });
 }
 
@@ -348,14 +374,18 @@ function afterLesson(l){
 
 function render(){
   var hash=location.hash||'';
+  if((hash==='#lessons'||hash==='#why') && document.getElementById('grid')){
+    var anchor=document.querySelector(hash);
+    if(anchor){ anchor.scrollIntoView(); return; }
+  }
   var m=hash.match(/^#\/lesson\/([a-z0-9-]+)$/);
   var id=m?m[1]:null;
   if(!id && window.__ROUTE){ var m2=window.__ROUTE.match(/^\/lesson\/([a-z0-9-]+)$/); if(m2) id=m2[1]; }
   if(id){
     var l=DATA.lessons.filter(function(x){return x.id===id;})[0];
-    if(l){ markOpened(l.id); app.innerHTML=lessonHTML(l); afterLesson(l); afterTheme(); document.title=l.title_ar+' — الإنجليزية'; return; }
+    if(l){ markOpened(l.id); app.innerHTML=lessonHTML(l); afterLesson(l); afterTheme(); initReveal(); document.title=l.title_ar+' — الإنجليزية'; return; }
   }
-  app.innerHTML=homeHTML(); afterHome(); afterTheme();
+  app.innerHTML=homeHTML(); afterHome(); afterTheme(); initReveal();
   if(hash==='#lessons'||hash==='#why'){ var t=document.querySelector(hash); if(t) t.scrollIntoView(); }
 }
 
