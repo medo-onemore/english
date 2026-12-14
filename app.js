@@ -82,7 +82,12 @@ function homeHTML(){
 
   return header()+
   '<section class="hero"><div class="wrap">'+
-    '<div><span class="badge">جرامر · أمثلة · تدريبات · صوت</span>'+
+    '<div><div class="hero-tags">'+
+      '<span class="hero-tag"><svg viewBox="0 0 24 24"><path d="M4 5.6A2.6 2.6 0 0 1 6.6 3H20v18H6.6A2.6 2.6 0 0 1 4 18.4Z"/><path d="M8 3v18"/></svg>جرامر</span>'+
+      '<span class="hero-tag"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.6" cy="6" r="1.2"/><circle cx="4.6" cy="12" r="1.2"/><circle cx="4.6" cy="18" r="1.2"/></svg>أمثلة</span>'+
+      '<span class="hero-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>تدريبات</span>'+
+      '<span class="hero-tag"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>صوت</span>'+
+    '</div>'+
       '<h1>افهم القاعدة بالعربي، واستخدمها بالإنجليزي.</h1>'+
       '<p class="lead">كل درس فيه قاعدة في سطر، وشرح أعمق تحتها، وأمثلة تتحلل كلمة بكلمة، وشرح صوتي تسمعه في الطريق، وتدريبات تصحح نفسها وتقول لك السبب.</p>'+
       '<div class="hero-actions"><a class="btn btn-primary" href="'+page(lessons[0].id)+'">ابدأ أول درس</a>'+

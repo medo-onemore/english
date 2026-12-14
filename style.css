@@ -379,3 +379,9 @@ html[data-theme="dark"] .lesson-head .sub{color:var(--muted)}
   .site-head .wrap{gap:10px}
   .brand small{font-size:11px}
 }
+
+/* hero icon tags */
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#F3EDFF;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;line-height:1}
+.hero-tag svg{width:15px;height:15px;stroke:#F5C24B;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+@media (max-width:620px){.hero-tags{gap:6px}.hero-tag{padding:6px 11px;font-size:12.5px}.hero-tag svg{width:14px;height:14px}}
