@@ -32,7 +32,7 @@ function lessonCard(l){
     '<div class="body"><span class="kicker">'+esc(l.branch)+'</span>'+
       '<h3>'+esc(l.title_ar)+'</h3><span class="en-title">'+esc(l.title_en)+'</span>'+
       '<div class="meta"><span>'+l.examples.length+' أمثلة · '+l.quiz.length+' أسئلة '+pill+'</span>'+
-      '<span class="open">افتح الدرس ←</span></div></div></a>';
+      '<span class="open-btn">افتح الدرس ←</span></div></div></a>';
 }
 
 function homeHTML(){
@@ -92,7 +92,11 @@ function homeHTML(){
       '<div class="quote"><p>«الشرح الصوتي هو اللي خلّى القاعدة تثبت، بسمعه وأنا ماشي.»</p><div class="who"><span class="av">٢</span>نموذج ٢ · طالبة</div></div>'+
       '<div class="quote"><p>«قسم الأخطاء الشائعة صحّح لي حاجات كنت بكررها من سنين.»</p><div class="who"><span class="av">٣</span>نموذج ٣ · طالبة</div></div>'+
     '</div><p class="note">آراء تجريبية للعرض، وليست آراء طلاب حقيقيين.</p>'+
-  '</div></section>'+footer();
+  '</div></section>'+
+  '<section class="cta-band"><div class="wrap"><div class="cta-inner">'+
+    '<div><h2>ابدأ أول درس في دقيقتين</h2><p>القاعدة، الأمثلة، الشرح الصوتي، والتدريب — كله في صفحة واحدة.</p></div>'+
+    '<a class="btn btn-primary" href="'+page(lessons[0].id)+'">ابدأ التعلّم ←</a>'+
+  '</div></div></section>'+footer();
 }
 
 function audioCard(l){
