@@ -2,6 +2,7 @@ const DATA = {"lessons": [{"id": "present-simple-continuous", "title_ar": "ال�
 
 const PKEY = 'english-site:progress';
 const LKEY = 'english-site:last-lesson';
+const TKEY = 'english-site:theme';
 const app = document.getElementById('app');
 function page(id){return 'lesson-'+id+'.html';}
 
@@ -15,10 +16,24 @@ function readLast(){try{return localStorage.getItem(LKEY)||'';}catch(e){return '
 function markOpened(id){try{localStorage.setItem(LKEY,id);}catch(e){}}
 function cats(){var seen=[],out=[];DATA.lessons.forEach(function(l){if(seen.indexOf(l.branch)<0){seen.push(l.branch);out.push({name:l.branch,n:DATA.lessons.filter(function(x){return x.branch===l.branch;}).length});}});return out;}
 
+function themeNow(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';}
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem(TKEY,t);}catch(e){}
+}
+function afterTheme(){
+  var b=document.getElementById('theme-btn'); if(!b) return;
+  b.addEventListener('click',function(){ setTheme(themeNow()==='dark'?'light':'dark'); });
+}
+
 function header(){
   return '<header class="site-head"><div class="wrap">'+
     '<a class="brand" href="index.html"><span class="dot">EN</span><span>الإنجليزية<small>شرح جرامر بالصوت والأمثلة</small></span></a>'+
     '<nav class="head-nav"><a href="index.html#lessons">الدروس</a><a href="index.html#why">ليه الموقع ده</a><a href="index.html#lessons">ابدأ الآن</a></nav>'+
+    '<button class="theme-btn" id="theme-btn" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">'+
+      '<svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>'+
+      '<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>'+
+    '</button>'+
     '<a class="btn btn-primary" href="'+page(DATA.lessons[0].id)+'" style="margin-inline-start:auto">ابدأ أول درس</a>'+
   '</div></header>';
 }
@@ -333,9 +348,9 @@ function render(){
   if(!id && window.__ROUTE){ var m2=window.__ROUTE.match(/^\/lesson\/([a-z0-9-]+)$/); if(m2) id=m2[1]; }
   if(id){
     var l=DATA.lessons.filter(function(x){return x.id===id;})[0];
-    if(l){ markOpened(l.id); app.innerHTML=lessonHTML(l); afterLesson(l); document.title=l.title_ar+' — الإنجليزية'; return; }
+    if(l){ markOpened(l.id); app.innerHTML=lessonHTML(l); afterLesson(l); afterTheme(); document.title=l.title_ar+' — الإنجليزية'; return; }
   }
-  app.innerHTML=homeHTML(); afterHome();
+  app.innerHTML=homeHTML(); afterHome(); afterTheme();
   if(hash==='#lessons'||hash==='#why'){ var t=document.querySelector(hash); if(t) t.scrollIntoView(); }
 }
 
