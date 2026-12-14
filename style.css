@@ -198,6 +198,20 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:
 .nb-btn:hover{background:#FFC43D}
 .nb-btn .nb-lbl{font-size:12.5px;font-weight:700;opacity:.72}
 .nb-btn .nb-title{font-size:16.5px;font-weight:800}
+/* continue block */
+.resume{padding:18px 0 0}
+.resume-card{display:flex;align-items:center;justify-content:space-between;gap:22px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 12px 30px rgba(57,32,116,.08);flex-wrap:wrap}
+.resume-main{min-width:0;flex:1 1 280px}
+.resume-kicker{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:7px}
+.resume-main h2{margin:0;font-family:var(--font-display);font-size:21px;line-height:1.4}
+.resume-meta{margin-top:8px;font-size:13.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.resume-meta .sep{opacity:.5}
+.resume-bar{display:flex;gap:5px;margin-top:13px;max-width:340px}
+.resume-bar i{flex:1;height:6px;border-radius:99px;background:rgba(109,40,217,.15)}
+.resume-bar i.on{background:var(--violet2)}
+.resume-bar i.cur{background:var(--accent)}
+.resume-card .btn{white-space:nowrap}
+@media (max-width:620px){.resume-main{flex:0 0 auto}.resume-card{padding:18px;flex-direction:column;align-items:stretch}.resume-card .btn{text-align:center;justify-content:center}}
 @media (max-width:620px){.next-block{padding:20px;flex-direction:column;align-items:stretch}.nb-left{flex:0 0 auto}.nb-btn{min-width:0;align-items:center;text-align:center}.lesson-nav .nav-btn{width:100%;text-align:center;display:block}}
 
 
