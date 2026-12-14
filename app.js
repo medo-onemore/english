@@ -56,7 +56,7 @@ function homeHTML(){
         '<div class="stat"><b>'+qTotal+'</b><span>سؤال بالسبب</span></div>'+
         '<div class="stat"><b>'+Math.round(mins)+'</b><span>دقيقة قراءة</span></div>'+
       '</div></div>'+
-    '<div class="hero-media"><img src="assets/HX47ROLO.jpg" alt="طالب يكتب في كشكول تحت ضوء مصباح">'+
+    '<div class="hero-media"><img src="assets/HX47ROLO.jpg" alt="مقارنة بين المضارع البسيط والمضارع المستمر">'+
       '<div class="tag"><b>Present Simple</b><span>مشروح بالصوت</span></div></div>'+
   '</div></section>'+
 
@@ -77,11 +77,13 @@ function homeHTML(){
 
   '<section class="section" id="why"><div class="wrap">'+
     '<div class="section-head"><div><h2>ليه الموقع ده؟</h2><p>مبني على الغلطات اللي بتتكرر فعلًا مع المتعلم العربي.</p></div></div>'+
+    '<div class="why-layout">'+
+    '<figure class="why-figure"><img src="assets/why-writing.jpg" alt="طالب بيكتب في كشكول" loading="lazy"></figure>'+
     '<div class="why-grid">'+
       '<div class="why"><div class="num">01</div><h3>الشرح بالعربي، والمثال بالإنجليزي</h3><p>مفيش ترجمة حرفية. الشرح بلغتك، والجملة بالشكل الإنجليزي الطبيعي، والفرق بينهم هو الدرس نفسه.</p></div>'+
       '<div class="why"><div class="num">02</div><h3>القاعدة وبعدها الاستخدام</h3><p>كل درس يبدأ بقاعدة في سطر، وبعدها شرح أعمق، وبعدها أمثلة مطبقة، فمفيش حفظ بلا فهم.</p></div>'+
       '<div class="why"><div class="num">03</div><h3>الغلط بيشرح نفسه</h3><p>في كل درس قسم للأخطاء الشائعة: الجملة الغلط، والصواب، والسبب في سطر واحد.</p></div>'+
-    '</div></div></section>'+
+    '</div></div></div></section>'+
 
   '<section class="section"><div class="wrap">'+
     '<div class="section-head"><div><h2>آراء تجريبية</h2><p>نماذج للعرض لحد ما يبقى فيه متعلمين حقيقيين.</p></div></div>'+
