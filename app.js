@@ -29,15 +29,13 @@ function afterTheme(){
 function reduceMotion(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
 function initReveal(){
   if(reduceMotion()||!('IntersectionObserver' in window)) return;
-  var groups=[['.resume-card',0],['.section-head',0],['.feature',55],['.card',55],['.why',70],['.quote',70],
-              ['.lesson-head',0],['.audio-card',0],['.rule',0],['.block',0],['.example',0],['.mistake',0],
-              ['.quiz',0],['.next-block',0],['.cta-inner',0]];
+  var groups=[['.resume-card',0],['.section-head',0],['.feature-grid',0],['.lesson-grid',0],['.why',0],['.quote',0],
+              ['.lesson-head',0],['.audio-card',0],['.quiz',0],['.next-block',0],['.cta-inner',0]];
   groups.forEach(function(g){
     var els=document.querySelectorAll(g[0]);
     Array.prototype.forEach.call(els,function(el,i){
       if(el.classList.contains('js-reveal')) return;
       el.classList.add('js-reveal');
-      if(g[1]) el.style.animationDelay=(Math.min(i,6)*g[1])+'ms';
       el.addEventListener('animationend',function(){
         el.classList.remove('js-reveal','in'); el.style.animationDelay='';
       },{once:true});

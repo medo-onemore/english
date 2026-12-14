@@ -389,8 +389,8 @@ html[data-theme="dark"] .lesson-head .sub{color:var(--muted)}
 /* ============ scroll motion ============ */
 html{scroll-behavior:smooth}
 section[id],div[id]{scroll-margin-top:88px}
-@keyframes reveal-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.js-reveal.in{animation:reveal-rise .46s cubic-bezier(.22,.7,.3,1) both}
+@keyframes reveal-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.js-reveal.in{animation:reveal-rise .25s ease-out both}
 html[data-theme="dark"] .hero .btn-ghost{background:transparent}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
